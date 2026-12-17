@@ -1,0 +1,164 @@
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  width: 100%;
+  min-height: 320px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+}
+
+/* =========================
+   DARK OVERLAY
+========================= */
+
+.hero-overlay {
+  width: 100%;
+  min-height: 320px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 30px 5%;
+
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.78),
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.05)
+  );
+}
+
+/* =========================
+   HERO CONTENT
+========================= */
+
+.hero-content {
+  max-width: 500px;
+}
+
+.hero-welcome {
+  color: #f5d36e;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  color: #faf8f5;
+  font-family: Georgia, serif;
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 1.02;
+  margin: 0 0 10px;
+}
+
+.hero-title span {
+  display: block;
+  color: #f5d36e;
+}
+
+.hero-description {
+  color: #faf8f5;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   EXPLORE BUTTON
+========================= */
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background-color: #f5d36e;
+  color: #161413;
+
+  padding: 10px 20px;
+  border-radius: 30px;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+
+  transition: background-color 0.3s ease;
+}
+
+.hero-button:hover {
+  background-color: #c5a059;
+}
+
+.hero-button span {
+  font-size: 18px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .hero,
+  .hero-overlay {
+    min-height: 300px;
+  }
+
+  .hero-title {
+    font-size: 46px;
+  }
+
+  .hero-description {
+    font-size: 18px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 767px) {
+  .hero,
+  .hero-overlay {
+    min-height: 260px;
+  }
+
+  .hero-overlay {
+    padding: 25px 20px;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.75),
+      rgba(0, 0, 0, 0.25)
+    );
+  }
+
+  .hero-content {
+    max-width: 320px;
+  }
+
+  .hero-welcome {
+    font-size: 12px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-button {
+    padding: 9px 17px;
+    font-size: 13px;
+  }
+}

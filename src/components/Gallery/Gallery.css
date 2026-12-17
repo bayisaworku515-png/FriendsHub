@@ -1,0 +1,154 @@
+
+.gallery {
+  width: 100%;
+  padding: 60px 0;
+  overflow: hidden;
+  background-color: #faf8f5;
+}
+
+/* Heading */
+.gallery-heading {
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 35px;
+}
+
+.gallery-heading h2 {
+  font-size: 36px;
+  color: #161413;
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
+}
+
+.gallery-heading p {
+  font-size: 16px;
+  color: #777;
+}
+
+/* Gallery rows */
+.gallery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+}
+
+.gallery-rows:active {
+  cursor: grabbing;
+}
+
+.gallery-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.gallery-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+/* Images */
+.gallery-item {
+  width: clamp(180px, 22vw, 280px);
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  pointer-events: none;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Pagination dots */
+.gallery-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.gallery-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #aaa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-dot.active {
+  width: 30px;
+  border-radius: 20px;
+  background-color: #161413;
+}
+
+.gallery-dot:hover {
+  background-color: #c5a059;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .gallery-item {
+    width: 220px;
+  }
+
+  .gallery {
+    padding: 50px 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .gallery {
+    padding: 40px 0;
+  }
+
+  .gallery-heading h2 {
+    font-size: 28px;
+  }
+
+  .gallery-heading p {
+    font-size: 14px;
+  }
+
+  .gallery-item {
+    width: 170px;
+  }
+
+  .gallery-group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .gallery-rows {
+    gap: 12px;
+  }
+
+  .gallery-pagination {
+    gap: 9px;
+    margin-top: 22px;
+  }
+}

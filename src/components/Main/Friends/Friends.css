@@ -1,0 +1,95 @@
+
+.friends {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 35px 25px;
+  background-color: #faf8f5;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.friends-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5d36e;
+  border-radius: 50%;
+  color: #161413;
+}
+
+.friends-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.friends-content {
+  flex: 1;
+}
+
+.friends h2 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #161413;
+  margin: 0 0 12px;
+}
+
+.friends p {
+  max-width: 450px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+  margin: 0 0 18px;
+}
+
+.friends-button {
+  display: inline-block;
+  color: #161413;
+  background-color: #f5d36e;
+  padding: 10px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.friends-button:hover {
+  background-color: #c5a059;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .friends {
+    padding: 30px 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .friends {
+    gap: 15px;
+    padding: 25px 15px;
+  }
+
+  .friends-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .friends-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .friends h2 {
+    font-size: 22px;
+  }
+
+  .friends p {
+    font-size: 14px;
+  }
+}
