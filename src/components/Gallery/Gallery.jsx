@@ -64,11 +64,14 @@ function Gallery() {
   const bottomTrackRef = useRef(null);
   const topGroupRef = useRef(null);
   const bottomGroupRef = useRef(null);
+
   const positionRef = useRef(0);
+  const touchStartXRef = useRef(0);
+  const isTouchingRef = useRef(false);
 
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Update both rows using the same horizontal movement.
+  // Update both gallery rows together.
   const updateGalleryPosition = () => {
     const topWidth =
       topGroupRef.current?.getBoundingClientRect().width || 0;
@@ -82,7 +85,8 @@ function Gallery() {
       ((positionRef.current % topWidth) + topWidth) % topWidth;
 
     const bottomPosition =
-      ((positionRef.current % bottomWidth) + bottomWidth) % bottomWidth;
+      ((positionRef.current % bottomWidth) + bottomWidth) %
+      bottomWidth;
 
     if (topTrackRef.current) {
       topTrackRef.current.style.transform =
@@ -94,14 +98,13 @@ function Gallery() {
         `translate3d(${-bottomWidth + bottomPosition}px, 0, 0)`;
     }
 
-    const currentIndex = Math.floor(
-      (topPosition / topWidth) * 10
-    ) % 10;
+    const currentIndex =
+      Math.floor((topPosition / topWidth) * 10) % 10;
 
     setActiveIndex(currentIndex);
   };
 
-  // Scroll only when the user uses the mouse wheel over the gallery.
+  // Desktop mouse wheel.
   const handleWheel = (event) => {
     event.preventDefault();
 
@@ -115,7 +118,30 @@ function Gallery() {
     updateGalleryPosition();
   };
 
-  // Pagination dot click.
+  // Mobile: finger touches the gallery.
+  const handleTouchStart = (event) => {
+    touchStartXRef.current = event.touches[0].clientX;
+    isTouchingRef.current = true;
+  };
+
+  // Mobile: finger moves horizontally.
+  const handleTouchMove = (event) => {
+    if (!isTouchingRef.current) return;
+
+    const currentX = event.touches[0].clientX;
+    const difference = touchStartXRef.current - currentX;
+
+  positionRef.current -= difference;
+    touchStartXRef.current = currentX;
+
+    updateGalleryPosition();
+  };
+
+  const handleTouchEnd = () => {
+    isTouchingRef.current = false;
+  };
+
+  // Pagination dots.
   const handleDotClick = (index) => {
     const topWidth =
       topGroupRef.current?.getBoundingClientRect().width || 0;
@@ -144,7 +170,14 @@ function Gallery() {
         <p>Beautiful memories, unforgettable moments.</p>
       </div>
 
-      <div className="gallery-rows" onWheel={handleWheel}>
+      <div
+        className="gallery-rows"
+        onWheel={handleWheel}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+      >
         <GalleryRow
           images={topImages}
           trackRef={topTrackRef}
@@ -167,7 +200,9 @@ function Gallery() {
             }`}
             onClick={() => handleDotClick(index)}
             aria-label={`Go to gallery position ${index + 1}`}
-            aria-current={activeIndex === index ? "true" : undefined}
+            aria-current={
+              activeIndex === index ? "true" : undefined
+            }
           />
         ))}
       </div>

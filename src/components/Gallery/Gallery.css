@@ -145,6 +145,8 @@
 
   .gallery-rows {
     gap: 12px;
+    touch-action: pan-y;
+    cursor: default;
   }
 
   .gallery-pagination {
