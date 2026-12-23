@@ -60,10 +60,18 @@ function Header() {
               <a href="#contact" onClick={closeMenu}>Contact</a>
             </li>
           </ul>
-
-          <button className="join-btn" onClick={closeMenu}>
-            Join Us
-          </button>
+<button
+  className="join-btn"
+  onClick={() => {
+    closeMenu();
+    document.getElementById("join")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }}
+>
+  Join Us
+</button>
         </nav>
 
       </div>

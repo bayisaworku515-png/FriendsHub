@@ -1,0 +1,99 @@
+/* JOIN SECTION */
+
+.join-section {
+  width: 100%;
+  min-height: 450px;
+  margin-bottom: 40px;
+  background-image:
+    linear-gradient(rgba(22, 20, 19, 0.75), rgba(22, 20, 19, 0.75)),
+url("../../assets/images/hero/join-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.join-overlay {
+  width: 100%;
+  max-width: 900px;
+}
+
+.join-content h2 {
+  color: #faf8f5;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.join-content p {
+  color: #faf8f5;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.join-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.register-btn,
+.login-btn {
+  padding: 13px 35px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid #c5a059;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.register-btn {
+  background: #c5a059;
+  color: #161413;
+}
+
+.login-btn {
+  background: transparent;
+  color: #faf8f5;
+}
+
+.register-btn:hover {
+  background: #d8b978;
+}
+
+.login-btn:hover {
+  background: #c5a059;
+  color: #161413;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .join-section {
+    min-height: 380px;
+    padding: 45px 18px;
+  }
+
+  .join-content h2 {
+    font-size: 30px;
+  }
+
+  .join-content p {
+    font-size: 15px;
+  }
+
+  .join-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .register-btn,
+  .login-btn {
+    width: 180px;
+  }
+}
