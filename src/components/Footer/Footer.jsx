@@ -1,6 +1,7 @@
 
 import "./Footer.css";
 import logo from "../../assets/logos/logo.jpg";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -24,9 +25,9 @@ function Footer() {
         <div className="footer-links">
           <h3>Quick Links</h3>
 
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#gallery">Gallery</a>
+          <Link to="/#home">Home</Link>
+          <Link to="/#story">About Us</Link>
+          <Link to="/#gallery">Gallery</Link>
           <a href="#contact">Contact</a>
         </div>
 

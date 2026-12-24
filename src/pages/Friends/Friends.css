@@ -1,0 +1,153 @@
+/* FRIENDS PAGE */
+.friends-page {
+  min-height: 100vh;
+  padding: 45px 6%;
+  background: #FAF8F5;
+  color: #161413;
+}
+
+.friends-page > h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.friends-page > p {
+  color: #777;
+  margin-bottom: 35px;
+}
+
+/* SECTIONS */
+.friends-section {
+  margin-bottom: 50px;
+}
+
+.friends-section h2 {
+  font-size: 23px;
+  margin-bottom: 22px;
+}
+
+/* FRIENDS GRID */
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+/* FRIEND CARD */
+.friend-card {
+  background: #fff;
+  border: 1px solid #eee8df;
+  border-radius: 14px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(22, 20, 19, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.friend-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(22, 20, 19, 0.08);
+}
+
+/* AVATAR */
+.friend-avatar {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #161413;
+  color: #C5A059;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.friend-card h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.friend-card p {
+  font-size: 13px;
+  color: #777;
+  margin: 7px 0;
+}
+
+.friend-card .friend-username {
+  color: #C5A059;
+  font-weight: 600;
+}
+
+.friend-card .friend-location {
+  margin-bottom: 18px;
+}
+
+/* BUTTONS */
+.add-friend-btn,
+.remove-friend-btn {
+  width: 100%;
+  padding: 11px 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-friend-btn {
+  background: #161413;
+  color: #fff;
+}
+
+.add-friend-btn:hover {
+  background: #C5A059;
+  color: #161413;
+}
+
+.remove-friend-btn {
+  background: #f5eee8;
+  color: #8d4938;
+}
+
+.remove-friend-btn:hover {
+  background: #8d4938;
+  color: #fff;
+}
+
+/* EMPTY STATE */
+.friends-empty {
+  padding: 30px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #ddd2c3;
+  border-radius: 12px;
+  color: #777;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .friends-page {
+    padding: 30px 5%;
+  }
+
+  .friends-page > h1 {
+    font-size: 25px;
+  }
+
+  .friends-section h2 {
+    font-size: 20px;
+  }
+
+  .friends-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FRIEND REQUEST BUTTON SPACING */
+.friend-card button + button {
+  margin-top: 10px;
+}

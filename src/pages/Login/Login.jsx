@@ -1,24 +1,23 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import "./Login.css";
 
 import logo from "../../assets/logos/logo.jpg";
 
 function Login() {
+const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
-  const handleSubmit = (e) => {
+    const handleSubmit = (e) => {
     e.preventDefault();
 
-    alert("Login interface is ready. Backend authentication is not connected yet.");
-  };
+    localStorage.setItem("friendsHubLoggedIn", "true");
 
-  const handleSocialLogin = (provider) => {
-    alert(`${provider} authentication will be connected later.`);
+    navigate("/feed");
   };
 
   return (

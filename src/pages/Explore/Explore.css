@@ -1,0 +1,129 @@
+.explore-page {
+  min-height: 100vh;
+  padding: 50px 7%;
+  background: #FAF8F5;
+  color: #161413;
+}
+
+.explore-header {
+  margin-bottom: 35px;
+}
+
+.explore-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.explore-header p {
+  color: #777;
+  font-size: 15px;
+}
+
+.explore-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.explore-section-heading h2 {
+  font-size: 21px;
+}
+
+.explore-section-heading span {
+  color: #777;
+  font-size: 14px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.explore-card {
+  background: #fff;
+  border: 1px solid #eee9e1;
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.explore-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.explore-avatar {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f5e9c9;
+  color: #8b6828;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.explore-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.explore-username {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.explore-role {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.explore-location {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.explore-profile-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+  background: #161413;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.explore-profile-btn:hover {
+  background: #C5A059;
+  color: #161413;
+}
+
+@media (max-width: 900px) {
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-page {
+    padding: 35px 5%;
+  }
+
+  .explore-header h1 {
+    font-size: 26px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}

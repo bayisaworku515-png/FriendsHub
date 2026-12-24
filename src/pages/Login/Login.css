@@ -100,17 +100,23 @@
 .login-form .password-input-wrapper {
   position: relative;
   width: 100%;
+  margin-bottom: 20px;
 }
 
 .login-form .password-input-wrapper input {
-  padding-right: 45px;
+  width: 100%;
+  padding-right: 50px;
+  margin-bottom: 0;
+  box-sizing: border-box;
 }
 
 .login-form .password-toggle {
   position: absolute;
+  top: 50%;
   right: 12px;
-  top: 0;
-  height: 42px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,13 +124,12 @@
   border: none;
   color: #777;
   cursor: pointer;
-  padding: 5px;
+  padding: 0;
 }
 
 .login-form .password-toggle:hover {
   color: #c5a059;
 }
-
 /* LOGIN OPTIONS */
 
 .login-options {
